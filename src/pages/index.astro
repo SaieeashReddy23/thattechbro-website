@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import LogoScene from '../components/LogoScene.astro';
+import EnquiryDemo from '../components/EnquiryDemo.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts, getProjects } from '../lib';
+
+const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+const latest = (await getPosts()).slice(0, 3);
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero3d__grid">
+      <div class="hero__text">
+        <h1 id="hero-title">Who answers<br> your customers<br> at 10&nbsp;pm?</h1>
+        <p class="lead">ThatTechBro builds websites that answer enquiries, even after closing.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/contact">Tell me about your business</a>
+          <a class="btn" href="/projects">See the projects</a>
+        </div>
+      </div>
+      <LogoScene />
+    </div>
+  </section>
+
+  <section class="services" aria-labelledby="services-title">
+    <div class="container grid12">
+      <h2 id="services-title" class="services__head">What do I actually get?</h2>
+      <dl class="rows">
+        <div class="row"><dt>A website</dt><dd>Your timings, prices and photos on fast pages, set up for Google Search and Maps.</dd></div>
+        <div class="row"><dt>An enquiry helper</dt><dd>Answers the questions customers always ask, on your site, day and night.</dd></div>
+        <div class="row"><dt>Small automations</dt><dd>Booking reminders, follow-ups and order notes, so nothing slips.</dd></div>
+        <div class="row"><dt>Hosting and care</dt><dd>Cloud hosting, backups and fixes when something breaks.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="helper-title">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="helper-title">What does the helper say?</h2>
+        <p class="lead">Pick a business and tap a reply. This is the chat your customers would see.</p>
+      </div>
+      <EnquiryDemo />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="work-title">What have I built?</h2>
+        <a class="text-link" href="/projects">All projects</a>
+      </div>
+      <div class="projects">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="writing-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="writing-title">What am I writing about?</h2>
+        <a class="text-link" href="/blog">All posts</a>
+      </div>
+      <PostList posts={latest} />
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="container cta-band__row">
+      <h2 id="cta-title">Can we talk this week?</h2>
+      <a class="btn btn--primary" href="/contact">Tell me about your business</a>
+    </div>
+  </section>
+</Base>

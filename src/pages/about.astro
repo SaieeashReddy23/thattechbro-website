@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="About" description="Who runs ThatTechBro, what I build and how I work.">
+  <header class="container page-head">
+    <h1>Hi, I’m <span class="fill" data-fill="name">your name</span>.</h1>
+    <p class="lead">I run ThatTechBro from <span class="fill" data-fill="city">your city</span>, and I build every site and helper myself.</p>
+  </header>
+
+  <section class="container section--tight" aria-labelledby="skills-title">
+    <div class="about-grid">
+      <h2 id="skills-title">What do I work on?</h2>
+      <ul class="skills">
+        <li><b>Web and app development</b><span>Fast websites and web apps that work well on a phone.</span></li>
+        <li><b>AI and automation</b><span>Enquiry helpers, chat flows and small automations that save hours.</span></li>
+        <li><b>Cloud and DevOps</b><span>Hosting, deployments, backups and keeping things running.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <div class="container">
+      <h2 id="how-title">How do we work together?</h2>
+      <ol class="steps">
+        <li><h3>A short call</h3><p>You tell me about the business and what customers keep asking.</p></li>
+        <li><h3>A fixed quote</h3><p>One price in writing before any work starts.</p></li>
+        <li><h3>Build and review</h3><p>You see the site on a private link and ask for changes.</p></li>
+        <li><h3>Launch and care</h3><p>It goes live on your domain, and I stay on for fixes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="who" aria-labelledby="who-title">
+    <div class="who__sheet">
+      <div class="container">
+        <h2 id="who-title">And outside work?</h2>
+        <p class="who__line">I write about that too, in the <a class="text-link who__link" href="/blog/personal">personal posts</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

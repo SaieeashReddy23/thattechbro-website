@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import BlogTabs from '../../components/BlogTabs.astro';
+import { getPosts } from '../../lib';
+const posts = await getPosts();
+---
+<Base title="Blog" description="Notes on websites, AI helpers and small business tech, plus the occasional personal post.">
+  <header class="container page-head">
+    <h1>Blog</h1>
+    <p class="lead">Notes on websites, AI helpers and running a small tech business. Some personal ones too.</p>
+  </header>
+  <section class="container section--tight" aria-label="Posts">
+    <BlogTabs current="all" />
+    <PostList posts={posts} />
+  </section>
+</Base>

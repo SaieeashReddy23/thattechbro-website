@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; headingLevel?: 'h2' | 'h3' }
+const { project, headingLevel = 'h3' } = Astro.props;
+const { title, summary, kind, services, accent } = project.data;
+const H = headingLevel;
+---
+<a class="project" href={`/projects/${project.id}`}>
+  <div class={`project__face face--${accent}`} aria-hidden="true"><b>{title}</b></div>
+  <div class="project__body">
+    <H class="visually-hidden">{title}</H>
+    <p>{summary}</p>
+    <p class="project__meta">{kind === 'demo' ? 'Demo project' : 'Client project'}, {services.join(', ')}</p>
+  </div>
+</a>

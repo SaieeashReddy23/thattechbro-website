@@ -1,0 +1,14 @@
+---
+interface Props { current: 'all' | 'tech' | 'personal' }
+const { current } = Astro.props;
+const tabs = [
+  { key: 'all', href: '/blog', label: 'All' },
+  { key: 'tech', href: '/blog/tech', label: 'Tech' },
+  { key: 'personal', href: '/blog/personal', label: 'Personal' },
+];
+---
+<nav class="tabs" aria-label="Post categories">
+  {tabs.map((t) => (
+    <a class="nav__link" href={t.href} aria-current={t.key === current ? 'page' : undefined}>{t.label}</a>
+  ))}
+</nav>

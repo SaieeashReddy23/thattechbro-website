@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORY_LABEL, formatDate } from '../site';
+interface Props { posts: CollectionEntry<'blog'>[]; empty?: string }
+const { posts, empty = 'Nothing here yet. New posts are on their way.' } = Astro.props;
+---
+{posts.length ? (
+  <ul class="posts">
+    {posts.map((p) => (
+      <li class="post-row">
+        <a href={`/blog/${p.data.category}/${p.id}`}>
+          <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+          <div>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+          </div>
+          <span class="post-row__cat">{CATEGORY_LABEL[p.data.category]}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="empty">{empty}</p>
+)}

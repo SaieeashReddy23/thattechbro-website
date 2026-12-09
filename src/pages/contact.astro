@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { SITE } from '../site';
+---
+<Base title="Contact" description="Tell ThatTechBro about your business and what your website should do.">
+  <section class="contact contact--page" aria-labelledby="contact-title">
+    <div class="container grid12">
+      <div class="contact__text">
+        <h1 id="contact-title">Can we talk this week?</h1>
+        <p class="lead">Tell me what your business does and what you need. I’ll reply by email or phone.</p>
+        <dl class="contact__ways">
+          <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><span class="fill" data-fill="whatsapp">number to come</span></dd></div>
+        </dl>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</Base>

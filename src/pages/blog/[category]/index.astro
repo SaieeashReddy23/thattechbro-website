@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import BlogTabs from '../../../components/BlogTabs.astro';
+import { getPosts } from '../../../lib';
+import { CATEGORY_LABEL } from '../../../site';
+
+export function getStaticPaths() {
+  return [{ params: { category: 'tech' } }, { params: { category: 'personal' } }];
+}
+const category = Astro.params.category as 'tech' | 'personal';
+const posts = await getPosts(category);
+const intro = category === 'tech'
+  ? 'Websites, AI helpers, cloud and the tools behind them.'
+  : 'Life outside the code: what I’m learning, reading and thinking about.';
+---
+<Base title={`${CATEGORY_LABEL[category]} posts`} description={intro}>
+  <header class="container page-head">
+    <h1>{CATEGORY_LABEL[category]} posts</h1>
+    <p class="lead">{intro}</p>
+  </header>
+  <section class="container section--tight" aria-label="Posts">
+    <BlogTabs current={category} />
+    <PostList posts={posts} empty={category === 'personal' ? 'The first personal post is on its way.' : undefined} />
+  </section>
+</Base>

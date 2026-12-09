@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getProjects } from '../../lib';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, kind, services, year } = project.data;
+---
+<Base title={title} description={summary}>
+  <article class="container">
+    <header class="article-head">
+      <a class="text-link" href="/projects">All projects</a>
+      <h1 class="mt-lg">{title}</h1>
+      <p class="lead mt-lg">{summary}</p>
+    </header>
+    <dl class="facts">
+      <div><dt>Type</dt><dd>{kind === 'demo' ? 'Demo project' : 'Client project'}</dd></div>
+      <div><dt>Services</dt><dd>{services.join(', ')}</dd></div>
+      <div><dt>Year</dt><dd>{year}</dd></div>
+    </dl>
+    <div class="prose"><Content /></div>
+    <footer class="article-foot section--tight">
+      <a class="btn btn--primary" href="/contact">Want something like this?</a>
+    </footer>
+  </article>
+</Base>

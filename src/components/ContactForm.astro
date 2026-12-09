@@ -1,0 +1,53 @@
+---
+import { SITE } from '../site';
+---
+<form class="enquiry" data-endpoint={SITE.formEndpoint} novalidate>
+  <input type="hidden" name="access_key" value={SITE.formKey}>
+  <input type="hidden" name="subject" value="New enquiry from thattechbro.com">
+  <input type="hidden" name="from_name" value="ThatTechBro website">
+  <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="field">
+    <label for="f-name">Your name</label>
+    <input id="f-name" name="name" type="text" autocomplete="name" required>
+  </div>
+  <div class="field">
+    <label for="f-biz">Business and town</label>
+    <input id="f-biz" name="business" type="text" autocomplete="organization" required>
+  </div>
+  <div class="field field--wide">
+    <label for="f-reach">Phone or email</label>
+    <input id="f-reach" name="contact" type="text" autocomplete="email" required>
+  </div>
+  <div class="field field--wide">
+    <label for="f-need">What should the website do?</label>
+    <textarea id="f-need" name="message" rows="4"></textarea>
+  </div>
+  <div class="enquiry__foot">
+    <button class="btn btn--primary" type="submit">Send my enquiry</button>
+    <p class="enquiry__help" id="enquiry-help" aria-live="polite"></p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.enquiry[data-endpoint]').forEach((form) => {
+    const help = form.querySelector<HTMLElement>('[aria-live]')!;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fields = [...form.querySelectorAll<HTMLInputElement>('input[required]')];
+      fields.forEach((f) => f.toggleAttribute('aria-invalid', !f.value.trim()));
+      const bad = fields.find((f) => !f.value.trim());
+      if (bad) { help.textContent = 'Please fill in your name, business and a way to reach you.'; bad.focus(); return; }
+      if (!form.dataset.endpoint) { help.textContent = 'Nothing was sent: this form is not connected yet. Email hello@thattechbro.com instead.'; return; }
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      btn.setAttribute('aria-busy', 'true');
+      help.textContent = 'Sending…';
+      fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then((r) => {
+          help.textContent = r.ok ? 'Thanks. Your enquiry reached ThatTechBro; expect a reply soon.' : 'That did not go through. Try again, or email hello@thattechbro.com.';
+          if (r.ok) form.reset();
+        })
+        .catch(() => { help.textContent = 'That did not go through. Try again, or email hello@thattechbro.com.'; })
+        .finally(() => btn.removeAttribute('aria-busy'));
+    });
+  });
+</script>

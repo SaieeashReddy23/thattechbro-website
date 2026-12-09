@@ -1,0 +1,18 @@
+---
+import { SITE } from '../site';
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="container foot__grid">
+    <p class="foot__close">Thanks for reading.<br>Talk soon,</p>
+    <ul class="foot__links">
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li><a href="/rss.xml">RSS</a></li>
+    </ul>
+    <p class="foot__sign">ThatTechBro</p>
+    <p class="foot__small"><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br>&copy; {year} ThatTechBro.</p>
+  </div>
+</footer>

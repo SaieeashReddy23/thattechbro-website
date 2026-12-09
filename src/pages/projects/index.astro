@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib';
+const projects = await getProjects();
+---
+<Base title="Projects" description="Websites, enquiry helpers and automations built by ThatTechBro.">
+  <header class="container page-head">
+    <h1>Projects</h1>
+    <p class="lead">Demos built to show what's possible. Client work joins them as it ships.</p>
+  </header>
+  <section class="container section--tight" aria-label="All projects">
+    <div class="projects">
+      {projects.map((p) => <ProjectCard project={p} headingLevel="h2" />)}
+    </div>
+  </section>
+</Base>

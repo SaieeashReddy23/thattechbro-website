@@ -1,0 +1,16 @@
+---
+// The 3D logo. Without JavaScript or WebGL, three CSS tiles show instead.
+---
+<figure class="logo3d" role="img" aria-label="The ThatTechBro logo: three paper tiles reading T, T, B" data-logo3d>
+  <div class="logo-fallback" aria-hidden="true"><span>T</span><span>T</span><span>B</span></div>
+  <figcaption class="logo3d__hint" aria-hidden="true">Tap a tile</figcaption>
+</figure>
+
+<script>
+  const host = document.querySelector<HTMLElement>('[data-logo3d]');
+  if (host) {
+    const start = () => import('../scripts/logo-scene').then((m) => m.mountLogo(host));
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 });
+    else setTimeout(start, 200);
+  }
+</script>
