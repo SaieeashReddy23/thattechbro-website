@@ -10,6 +10,6 @@
     { "name": "CHAT_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
   ],
   "observability": { "enabled": true }
-  // Secret, set once with: npx wrangler secret put ANTHROPIC_API_KEY
+  // Secret, set once with: npx wrangler secret put OPENAI_API_KEY
   // Local settings (MOCK, EXTRA_ORIGINS, a key) go in .dev.vars, which git ignores.
 }

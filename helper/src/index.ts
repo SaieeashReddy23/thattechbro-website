@@ -2,15 +2,17 @@
 //   GET  /api/config?b=<id>  the chat box's settings for one business (public)
 //   POST /api/chat           { business, messages } -> { reply, offer_contact }
 // The chat box itself (widget.js) and a test page are served as static files from /public.
-import Anthropic from '@anthropic-ai/sdk';
-import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
+import OpenAI from 'openai';
+import { zodTextFormat } from 'openai/helpers/zod';
 import { z } from 'zod';
 import { BUSINESSES, type Business } from './businesses';
 import { nowLine, systemPrompt } from './prompt';
 import { mockReply } from './mock';
 
 export interface Env {
-  ANTHROPIC_API_KEY?: string;
+  OPENAI_API_KEY?: string;
+  /** Optional: a different OpenAI model than the default. */
+  OPENAI_MODEL?: string;
   /** "1" answers from canned replies, with no AI call. For tests and local work only. */
   MOCK?: string;
   /** Comma-separated origins allowed for every business, such as local dev servers. */
@@ -18,7 +20,7 @@ export interface Env {
   CHAT_LIMIT?: RateLimit;
 }
 
-const MODEL = 'claude-haiku-5-5';
+const DEFAULT_MODEL = 'gpt-6-luna'; // OpenAI's smallest, cheapest current model
 const MAX_TURNS = 16; // messages kept from the conversation
 const MAX_CHARS = 600; // per customer message
 
@@ -66,22 +68,22 @@ function publicConfig(b: Business) {
   };
 }
 
-async function askClaude(env: Env, b: Business, messages: { role: 'user' | 'assistant'; content: string }[]) {
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  const response = await client.messages.parse({
-    model: MODEL,
-    max_tokens: 1024, // room for brief thinking plus a short reply
-    output_config: { effort: 'low', format: zodOutputFormat(Reply) },
-    system: [
-      { type: 'text', text: systemPrompt(b), cache_control: { type: 'ephemeral' } },
-      { type: 'text', text: nowLine() },
-    ],
-    messages,
+async function askAI(env: Env, b: Business, messages: { role: 'user' | 'assistant'; content: string }[]) {
+  const client = new OpenAI({ apiKey: env.OPENAI_API_KEY });
+  const response = await client.responses.parse({
+    model: env.OPENAI_MODEL || DEFAULT_MODEL,
+    // The instructions stay the same between requests, so OpenAI can reuse them at a lower price.
+    instructions: systemPrompt(b),
+    input: [{ role: 'developer', content: nowLine() }, ...messages],
+    text: { format: zodTextFormat(Reply, 'chat_reply') },
+    reasoning: { effort: 'low' },
+    max_output_tokens: 1024, // room for brief reasoning plus a short reply
+    prompt_cache_key: `ttb-helper:${b.id}`,
+    store: false, // don't keep customers' chats at OpenAI
   });
-  if (response.stop_reason === 'refusal') {
-    return { reply: "I can't help with that here. Please contact us directly.", offer_contact: true };
-  }
-  const parsed = response.parsed_output;
+  const refused = response.output.some((o) => o.type === 'message' && o.content.some((c) => c.type === 'refusal'));
+  if (refused) return { reply: "I can't help with that here. Please contact us directly.", offer_contact: true };
+  const parsed = response.output_parsed;
   if (!parsed || !parsed.reply.trim()) return { reply: FALLBACK, offer_contact: true };
   return { reply: parsed.reply.trim(), offer_contact: parsed.offer_contact };
 }
@@ -141,12 +143,12 @@ export default {
       if (!messages.length || messages[messages.length - 1].role !== 'user') return json({ error: 'bad request' }, 400, origin);
 
       if (env.MOCK === '1') return json(mockReply(messages[messages.length - 1].content), 200, origin);
-      if (!env.ANTHROPIC_API_KEY) return json({ reply: FALLBACK, offer_contact: true }, 503, origin);
+      if (!env.OPENAI_API_KEY) return json({ reply: FALLBACK, offer_contact: true }, 503, origin);
 
       try {
-        return json(await askClaude(env, b, messages), 200, origin);
+        return json(await askAI(env, b, messages), 200, origin);
       } catch (err) {
-        console.error('chat failed', err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : err);
+        console.error('chat failed', err instanceof OpenAI.APIError ? `${err.status} ${err.message}` : err);
         return json({ reply: FALLBACK, offer_contact: true }, 502, origin);
       }
     }

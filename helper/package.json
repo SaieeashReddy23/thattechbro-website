@@ -10,7 +10,7 @@
     "check-answers": "node evals/check-answers.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.19.0",
+    "openai": "^7.72.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

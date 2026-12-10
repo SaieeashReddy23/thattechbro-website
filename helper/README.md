@@ -1,6 +1,6 @@
 # Enquiry helper
 
-The chat box ThatTechBro puts on client websites. It answers customer questions from each business's own facts, using Claude Haiku 5.5. When someone wants to book, order or get a quote, it shows a short form (emailed to the owner through Web3Forms) and a WhatsApp button.
+The chat box ThatTechBro puts on client websites. It answers customer questions from each business's own facts, using OpenAI's GPT-6 Luna. When someone wants to book, order or get a quote, it shows a short form (emailed to the owner through Web3Forms) and a WhatsApp button.
 
 One server runs it for every client: a Cloudflare Worker (free plan).
 
@@ -10,7 +10,7 @@ One server runs it for every client: a Cloudflare Worker (free plan).
 |---|---|
 | `src/businesses.ts` | One entry per business: its facts, rules, colours, contact details and allowed websites. **This is where client work happens.** |
 | `src/prompt.ts` | The instructions every helper follows (answer only from the facts, safety rules, when to offer contact). |
-| `src/index.ts` | The server: checks the website, limits each visitor to 10 messages a minute, asks Claude, returns `{ reply, offer_contact }`. |
+| `src/index.ts` | The server: checks the website, limits each visitor to 10 messages a minute, asks OpenAI, returns `{ reply, offer_contact }`. |
 | `public/widget.js` | The chat box. A business adds it with one line. |
 | `public/demo.html` | A sample clinic page for showing clients. |
 | `tests/` | Browser tests (no AI calls, free). `npm test` |
@@ -22,10 +22,10 @@ One server runs it for every client: a Cloudflare Worker (free plan).
    ```bash
    npx wrangler login
    ```
-2. **Claude API key.** At console.anthropic.com: create an account, add a small amount of credit, set a **monthly spend limit** (₹500 is plenty to start), and create an API key.
+2. **OpenAI API key.** At platform.openai.com: add a small amount of credit, set a **monthly budget limit** under Limits (₹500 is plenty to start), and create a new secret key. Never paste it into a chat, email or file.
 3. **Give the key to the server.** Run this and paste the key when it asks (it is stored encrypted at Cloudflare, never in the code):
    ```bash
-   npx wrangler secret put ANTHROPIC_API_KEY
+   npx wrangler secret put OPENAI_API_KEY
    ```
 4. **Deploy.**
    ```bash
@@ -58,11 +58,15 @@ Open `https://ttb-helper.<your-name>.workers.dev/demo.html` to try the sample cl
 npm run dev
 ```
 
-Open http://127.0.0.1:8787/demo.html. To try the real AI locally, remove `MOCK=1` and add `ANTHROPIC_API_KEY=...` to `.dev.vars`.
+Open http://127.0.0.1:8787/demo.html. To try the real AI locally, remove `MOCK=1` and add `OPENAI_API_KEY=...` to `.dev.vars`.
 
 ## Running costs
 
-Each answer is about 2,000 tokens in and 150 out: roughly ₹0.03. A busy small business with 1,000 messages a month costs about ₹30 to ₹50. Cloudflare's free plan covers 100,000 requests a day.
+GPT-6 Luna costs about $0.10 per million tokens in and $0.50 out. Each answer is about 2,000 tokens in and 150 out: roughly ₹0.03. A busy small business with 1,000 messages a month costs about ₹30 to ₹50. Cloudflare's free plan covers 100,000 requests a day.
+
+## Changing the model
+
+The default is `gpt-6-luna`. To try another OpenAI model without changing code, add it in `wrangler.jsonc` under `"vars": { "OPENAI_MODEL": "<model name>" }`, deploy, and run the answer check again.
 
 ## Logs
 
