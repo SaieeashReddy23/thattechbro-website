@@ -11,7 +11,7 @@ import { SITE } from '../site';
         <p class="lead">Tell me what your business does and what you need. I’ll reply by email or phone.</p>
         <dl class="contact__ways">
           <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
-          <div><dt>WhatsApp</dt><dd><span class="fill" data-fill="whatsapp">number to come</span></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href={SITE.whatsappLink}>{SITE.whatsapp}</a></dd></div>
         </dl>
       </div>
       <ContactForm />
