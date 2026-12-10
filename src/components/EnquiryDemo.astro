@@ -12,7 +12,7 @@
       <input type="radio" name="biz" id="biz-bakery" value="bakery"><label for="biz-bakery">Bakery</label>
     </fieldset>
 
-    <div class="thread" data-panel="clinic">
+    <div class="thread" aria-live="polite" data-panel="clinic">
       <p class="thread__who"><b>Example Dental Clinic</b><span>Website chat</span></p>
       <p class="bubble bubble--them">Is the clinic open on Sunday?<time>10:04 pm</time></p>
       <p class="bubble bubble--bot">Yes, Sundays 10&nbsp;am to 1&nbsp;pm. Shall I hold a slot for you?<time>10:04 pm</time></p>
@@ -23,7 +23,7 @@
       </div>
     </div>
 
-    <div class="thread" data-panel="tuition">
+    <div class="thread" aria-live="polite" data-panel="tuition">
       <p class="thread__who"><b>Example Coaching Centre</b><span>Website chat</span></p>
       <p class="bubble bubble--them">Any weekend batch for class 10 maths?<time>9:41 pm</time></p>
       <p class="bubble bubble--bot">Yes, Saturday and Sunday at 8&nbsp;am. Want to sit in on a free demo class?<time>9:41 pm</time></p>
@@ -33,7 +33,7 @@
       </div>
     </div>
 
-    <div class="thread" data-panel="bakery">
+    <div class="thread" aria-live="polite" data-panel="bakery">
       <p class="thread__who"><b>Example Bakery</b><span>Website chat</span></p>
       <p class="bubble bubble--them">Can I order a 1&nbsp;kg cake for Friday?<time>11:20 pm</time></p>
       <p class="bubble bubble--bot">Yes. Which flavour should I note down?<time>11:20 pm</time></p>
@@ -47,6 +47,14 @@
 </figure>
 
 <script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bubble = (side: 'them' | 'bot', text: string) => {
+    const p = document.createElement('p');
+    p.className = `bubble bubble--${side} bubble--new`;
+    p.textContent = text;
+    return p;
+  };
+
   document.querySelectorAll<HTMLElement>('.replies').forEach((box) => {
     box.addEventListener('click', (e) => {
       const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip');
@@ -54,13 +62,16 @@
       box.dataset.done = '1';
       box.querySelectorAll<HTMLButtonElement>('.chip').forEach((c) => { c.disabled = c !== chip; });
       chip.setAttribute('aria-pressed', 'true');
-      const them = document.createElement('p');
-      them.className = 'bubble bubble--them';
-      them.textContent = chip.textContent;
-      const bot = document.createElement('p');
-      bot.className = 'bubble bubble--bot';
-      bot.textContent = box.dataset.reply ?? '';
-      box.after(them, bot);
+      const them = bubble('them', chip.textContent ?? '');
+      box.after(them);
+
+      // The helper "types" briefly before it answers, as a real chat would.
+      const typing = document.createElement('p');
+      typing.className = 'bubble bubble--bot bubble--new bubble--typing';
+      typing.setAttribute('aria-hidden', 'true');
+      typing.innerHTML = '<i></i><i></i><i></i>';
+      setTimeout(() => them.after(typing), reduce ? 0 : 220);
+      setTimeout(() => typing.replaceWith(bubble('bot', box.dataset.reply ?? '')), reduce ? 300 : 1100);
     });
   });
 </script>

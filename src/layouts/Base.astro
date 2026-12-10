@@ -31,7 +31,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <link rel="sitemap" href="/sitemap-index.xml">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
-  <script is:inline>document.documentElement.classList.add('js');</script>
+  <script is:inline>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      // The home hero plays its entrance once per visit, never under reduced motion.
+      try {
+        if (location.pathname === '/' && !sessionStorage.getItem('ttb-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          sessionStorage.setItem('ttb-intro', '1');
+          d.classList.add('intro');
+          d.dataset.intro = '1';
+          setTimeout(function () { d.classList.remove('intro'); }, 2500); // never leave the hero hidden
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,5 +54,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <slot />
   </main>
   <Footer />
+  <script>
+    import { initMotion } from '../scripts/motion';
+    initMotion();
+  </script>
 </body>
 </html>

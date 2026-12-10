@@ -80,7 +80,7 @@ export async function mountLogo(host: HTMLElement) {
 
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
   host.prepend(canvas);
@@ -245,4 +245,9 @@ export async function mountLogo(host: HTMLElement) {
   renderer.render(scene, camera);
   host.classList.add('is-3d');
   wake();
+
+  // First visit: the tiles hop toward you in turn, once, as a hello.
+  if (!reduce && document.documentElement.dataset.intro) {
+    tiles.forEach((t, i) => setTimeout(() => { t.liftV += 3.4; wake(); }, 450 + i * 110));
+  }
 }

@@ -26,7 +26,7 @@ mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); co
 .btn { --edge: 5px; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); background: var(--grain), var(--fibre), var(--color-card); color: var(--color-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; box-shadow: inset 0 0 0 1px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge); transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap); }
 .btn--primary { background: var(--grain), var(--fibre), var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 var(--edge) 0 0 var(--color-accent-deep), 2px calc(var(--edge) + 4px) 10px -3px color-mix(in oklab, var(--color-ink) 32%, transparent); transition-timing-function: var(--ease-spring); }
 .btn--nav { min-height: 48px; }
-.btn:hover { --edge: 7px; translate: 0 -2px; }
+@media (hover: hover) { .btn:hover { --edge: 7px; translate: 0 -2px; } }
 .btn:active { --edge: 1px; translate: 0 4px; }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; translate: none; }
@@ -72,7 +72,7 @@ mark { background: color-mix(in oklab, var(--color-accent) 55%, transparent); co
 .bubble--bot { justify-self: start; background: var(--color-sugar); border-bottom-left-radius: var(--space-2xs); }
 .replies { display: flex; flex-wrap: wrap; gap: var(--space-xs); padding-top: var(--space-2xs); }
 .chip { --edge: 4px; min-height: 44px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--grain), var(--color-card); color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; box-shadow: inset 0 0 0 1px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge); transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap); }
-.chip:hover { --edge: 5px; translate: 0 -1px; }
+@media (hover: hover) { .chip:hover { --edge: 5px; translate: 0 -1px; } }
 .chip:active { --edge: 1px; translate: 0 3px; }
 .chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .chip:disabled { opacity: 0.55; cursor: not-allowed; translate: none; }
@@ -217,7 +217,7 @@ html:not(.js) .logo3d__hint { display: none; }
 /* Project cards */
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
 .project { position: relative; display: grid; grid-template-rows: auto 1fr; border-radius: var(--radius-card); background: var(--grain), var(--fibre), var(--color-card); box-shadow: var(--shadow-card); color: var(--color-ink); text-decoration: none; transition: translate var(--dur-short) var(--ease-snap), box-shadow var(--dur-short) var(--ease-snap); }
-.project:hover { translate: 0 -4px; }
+@media (hover: hover) { .project:hover { translate: 0 -4px; box-shadow: var(--shadow-card), 0 28px 40px -24px oklch(20% 0.014 255 / 0.28); } }
 .project:active { translate: 0 1px; }
 .project:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .project__face { display: grid; align-content: end; min-height: 240px; padding: var(--space-xl); border-radius: var(--radius-card) var(--radius-card) 0 0; background: var(--grain), var(--fibre), var(--face, var(--color-accent)); color: var(--face-ink, var(--color-ink)); }
@@ -312,3 +312,38 @@ html:not(.js) .logo3d__hint { display: none; }
 .contact--page h1 { font-size: var(--text-section); }
 .who__link { color: var(--color-accent); }
 .page-head h1 .fill, .page-head .lead .fill { font-weight: inherit; }
+
+/* ---------- Motion ---------- */
+
+/* Hero headline: each line rises out of its own mask on the first visit. */
+.hero h1 .line { display: block; overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hero h1 .line > span { display: block; }
+.intro .hero h1 .line > span { transform: translateY(105%); }
+.intro .hero .lead, .intro .hero__actions .btn, .intro .logo3d__hint { opacity: 0; }
+
+/* Chat: new bubbles grow from their own side; the helper types before it answers. */
+.bubble--new { animation: bubble-in 260ms var(--ease-out) both; }
+.bubble--them.bubble--new { transform-origin: 100% 100%; }
+.bubble--bot.bubble--new { transform-origin: 0 100%; }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.96); } }
+.bubble--typing { display: inline-flex; gap: 5px; align-items: center; justify-self: start; padding: var(--space-md); }
+.bubble--typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-ink-2); opacity: 0.35; animation: typing-dot 900ms var(--ease-in-out) infinite; }
+.bubble--typing i:nth-child(2) { animation-delay: 150ms; }
+.bubble--typing i:nth-child(3) { animation-delay: 300ms; }
+@keyframes typing-dot { 50% { opacity: 0.9; transform: translateY(-3px); } }
+.thread { animation: thread-in 240ms var(--ease-out); }
+@keyframes thread-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* Page to page: a quick crossfade, with the nav holding still. */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: site-nav; }
+::view-transition-old(root) { animation: page-out 140ms var(--ease-in) both; }
+::view-transition-new(root) { animation: page-in 320ms var(--ease-out) both; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble--new, .thread, .bubble--typing i { animation: none; }
+  .bubble--typing i { opacity: 0.6; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1ms; }
+}
