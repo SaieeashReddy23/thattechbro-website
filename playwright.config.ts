@@ -7,7 +7,8 @@ export default defineConfig({
   reporter: [['list']],
   use: { baseURL: 'http://127.0.0.1:4329', channel: 'chrome' },
   webServer: {
-    command: 'npm run build && npx astro preview --port 4329 --host 127.0.0.1 --ignore-lock',
+    // The chat box is tested in helper/; it is left off here so the site tests don't call the live helper.
+    command: 'PUBLIC_HELPER_URL= npm run build && npx astro preview --port 4329 --host 127.0.0.1 --ignore-lock',
     url: 'http://127.0.0.1:4329',
     reuseExistingServer: false,
     timeout: 120_000,

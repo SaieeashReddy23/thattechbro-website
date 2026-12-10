@@ -3,6 +3,9 @@
   "name": "ttb-helper",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  // Served at https://ttb-helper.thattechbro.workers.dev; no per-version preview addresses.
+  "workers_dev": true,
+  "preview_urls": false,
   // The chat box script and the test page.
   "assets": { "directory": "./public" },
   // Each visitor can send at most 10 messages a minute to one business's helper.
