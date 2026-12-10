@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ttb-helper",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // The chat box script and the test page.
+  "assets": { "directory": "./public" },
+  // Each visitor can send at most 10 messages a minute to one business's helper.
+  "ratelimits": [
+    { "name": "CHAT_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+  // Secret, set once with: npx wrangler secret put ANTHROPIC_API_KEY
+  // Local settings (MOCK, EXTRA_ORIGINS, a key) go in .dev.vars, which git ignores.
+}

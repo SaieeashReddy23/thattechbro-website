@@ -1,0 +1,21 @@
+{
+  "name": "ttb-helper",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "check-answers": "node evals/check-answers.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.172.1"
+  }
+}
