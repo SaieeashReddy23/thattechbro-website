@@ -34,11 +34,12 @@ export interface Business {
 const thattechbro: Business = {
   id: 'thattechbro',
   name: 'ThatTechBro',
-  kind: 'a one-person web and AI studio for small businesses, based in Kadapa, Andhra Pradesh',
+  kind: 'a one-person web and AI studio for small businesses in India',
   facts: `
 About
 - ThatTechBro is run by one person, Venkata Saieeash, a software engineer. He builds every site and helper himself.
-- Based in Kadapa, Andhra Pradesh. Works with businesses anywhere in India, remotely over WhatsApp, phone and video calls.
+- Works with businesses in Kadapa and nearby towns, and anywhere in India, remotely over WhatsApp, phone and video calls.
+- Do not say which city or town the owner lives in. If asked where ThatTechBro is based, say it is an online studio in India that works with businesses in Kadapa and across India, and that meetings happen over WhatsApp, phone or video. Say this plainly; do not mention that any detail is being kept private.
 - Main customers: local shops, clinics, coaching centres, bakeries and other small businesses.
 
 Services
